@@ -10,7 +10,7 @@ function getArg(flag, fallback) {
   return fallback;
 }
 
-const url = getArg("--url", process.env.COREBLOW_STREAM_URL || "http://127.0.0.1:18789/api/chat/stream");
+const url = getArg("--url", process.env.COREBLOW_STREAM_URL || "http://127.0.0.1:19496/api/chat/stream");
 const token = getArg("--token", process.env.COREBLOW_TOKEN || "");
 const samples = parseInt(getArg("--samples", "5"), 10);
 const isJson = args.includes("--json");

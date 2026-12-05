@@ -67,7 +67,7 @@ if (subcommand === "eval") {
   console.log(JSON.stringify(result, null, 2));
   process.exit(result.ok ? 0 : 1);
 } else if (subcommand === "rtt") {
-  const url = getArg("--url", process.env.COREBLOW_STREAM_URL || "http://127.0.0.1:18789/api/chat/stream");
+  const url = getArg("--url", process.env.COREBLOW_STREAM_URL || "http://127.0.0.1:19496/api/chat/stream");
   const token = getArg("--token", process.env.COREBLOW_TOKEN || "");
   const samples = parseInt(getArg("--samples", "5"), 10);
 
@@ -92,7 +92,7 @@ if (subcommand === "eval") {
     console.log(`RTT  (Round-Trip Time):     min=${report.rtt.minMs}ms | median=${report.rtt.medianMs}ms | p95=${report.rtt.p95Ms}ms | max=${report.rtt.maxMs}ms`);
   }
 } else {
-  const endpoint = getArg("--endpoint", process.env.COREBLOW_GATEWAY_URL || "http://127.0.0.1:18789/health");
+  const endpoint = getArg("--endpoint", process.env.COREBLOW_GATEWAY_URL || "http://127.0.0.1:19496/health");
   const token = getArg("--token", process.env.COREBLOW_TOKEN || "");
   const concurrency = parseInt(getArg("--concurrency", "4"), 10);
   const turns = parseInt(getArg("--turns", "20"), 10);

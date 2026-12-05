@@ -22,7 +22,7 @@ export function summarizeSamples(samples) {
 // Real HTTP/SSE TTFT and RTT Network Profiler
 export async function profileStreamingSession(options = {}) {
   const {
-    url = "http://127.0.0.1:18789/api/chat/stream",
+    url = "http://127.0.0.1:19496/api/chat/stream",
     token = "",
     sampleCount = 5,
     timeoutMs = 10000,

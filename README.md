@@ -30,24 +30,24 @@ This repository follows the same ecosystem split that CoreBlow uses to keep rele
 
 ```sh
 # Benchmark local gateway with 50 turns and concurrency 5
-node bin/corebench.mjs --endpoint http://127.0.0.1:18789/health --turns 50 --concurrency 5
+node bin/corebench.mjs --endpoint http://127.0.0.1:19496/health --turns 50 --concurrency 5
 
 # Output structured JSON report
-node bin/corebench.mjs --endpoint http://127.0.0.1:18789/health --json
+node bin/corebench.mjs --endpoint http://127.0.0.1:19496/health --json
 
 # Generate Markdown table for PR comments or releases
-node bin/corebench.mjs --endpoint http://127.0.0.1:18789/health --markdown
+node bin/corebench.mjs --endpoint http://127.0.0.1:19496/health --markdown
 
 # Run streaming TTFT & RTT profiler (consolidated from coreblow-rtt)
-node bin/corebench.mjs rtt --url http://127.0.0.1:18789/api/chat/stream --samples 5 --markdown
-node bin/coreblow-rtt.mjs --url http://127.0.0.1:18789/api/chat/stream --samples 5 --json
+node bin/corebench.mjs rtt --url http://127.0.0.1:19496/api/chat/stream --samples 5 --markdown
+node bin/coreblow-rtt.mjs --url http://127.0.0.1:19496/api/chat/stream --samples 5 --json
 
 # Compare baseline vs current JSON report with regression threshold (exits non-zero on regression)
 node bin/corebench.mjs compare --baseline baseline.json --current current.json --max-regression-pct 15
 
 # Run behavioral agent evaluation suite (40 scenarios across 4 categories)
 node bin/corebench.mjs eval --self-check --json
-node bin/corebench.mjs eval --target http://127.0.0.1:18789/api/eval --min-pass-rate 80 --json
+node bin/corebench.mjs eval --target http://127.0.0.1:19496/api/eval --min-pass-rate 80 --json
 ```
 
 ### Programmatic Usage
@@ -56,7 +56,7 @@ node bin/corebench.mjs eval --target http://127.0.0.1:18789/api/eval --min-pass-
 import { runBenchmark, formatMarkdownReport } from "@coreblow/corebench";
 
 const report = await runBenchmark({
-  endpoint: "http://127.0.0.1:18789/health",
+  endpoint: "http://127.0.0.1:19496/health",
   concurrency: 4,
   turns: 20,
 });

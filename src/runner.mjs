@@ -6,7 +6,7 @@ export { compareReports, scoreRun };
 
 export async function runBenchmark(options = {}) {
   const {
-    endpoint = "http://127.0.0.1:18789/health",
+    endpoint = "http://127.0.0.1:19496/health",
     token = "",
     concurrency = 2,
     turns = 10,
